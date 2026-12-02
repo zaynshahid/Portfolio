@@ -25,7 +25,7 @@ export const PROFILE = {
   portraitUrl: '/zain-shahid.jpg',
   socials: {
     github: 'https://github.com/zainshahid-dev',
-    linkedin: 'https://www.linkedin.com/in/zain-shahid-dev/',
+    linkedin: 'https://www.linkedin.com/in/zainshahidprofile/',
   },
 };
 
