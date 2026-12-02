@@ -6,6 +6,7 @@ import { SectionHeading } from './SectionHeading';
 export default function ContactSection() {
   const [copied, setCopied] = useState(false);
   const [formState, setFormState] = useState({ name: '', email: '', message: '' });
+  const [isSending, setIsSending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
 
@@ -33,10 +34,13 @@ export default function ContactSection() {
     if (submitted) setSubmitted(false);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const { name, email, message } = formState;
-    if (!name.trim() || !email.trim() || !message.trim()) {
+    const name = formState.name.trim();
+    const email = formState.email.trim();
+    const message = formState.message.trim();
+
+    if (!name || !email || !message) {
       setError('Please enter your name, email address, and message.');
       return;
     }
@@ -45,7 +49,46 @@ export default function ContactSection() {
       return;
     }
 
-    setSubmitted(true);
+    setIsSending(true);
+    setError('');
+    setSubmitted(false);
+
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${PROFILE.email}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          message,
+          _replyto: email,
+          _subject: `Portfolio message from ${name}`,
+          _template: 'table',
+        }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+      const isSuccess =
+        response.ok && (data.success === true || data.success === 'true');
+
+      if (!isSuccess) {
+        throw new Error(
+          data.message || 'Unable to send message right now. Please try again or email directly.'
+        );
+      }
+
+      setSubmitted(true);
+      setFormState({ name: '', email: '', message: '' });
+    } catch (err) {
+      setError(
+        err.message || 'Could not deliver the message. Please try emailing directly.'
+      );
+    } finally {
+      setIsSending(false);
+    }
   };
 
   const mailtoHref = `mailto:${PROFILE.email}?subject=${encodeURIComponent(
@@ -195,8 +238,9 @@ export default function ContactSection() {
                   type="text"
                   value={formState.name}
                   onChange={handleChange}
+                  disabled={isSending}
                   placeholder="Your full name"
-                  className="w-full rounded-[4px] border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-[15px] text-[var(--ink)] placeholder-[var(--ink-secondary)]/65 outline-none transition-colors duration-150 focus:border-[var(--accent)]"
+                  className="w-full rounded-[4px] border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-[15px] text-[var(--ink)] placeholder-[var(--ink-secondary)]/65 outline-none transition-colors duration-150 focus:border-[var(--accent)] disabled:opacity-60"
                 />
               </div>
 
@@ -213,8 +257,9 @@ export default function ContactSection() {
                   type="email"
                   value={formState.email}
                   onChange={handleChange}
+                  disabled={isSending}
                   placeholder="you@example.com"
-                  className="w-full rounded-[4px] border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-[15px] text-[var(--ink)] placeholder-[var(--ink-secondary)]/65 outline-none transition-colors duration-150 focus:border-[var(--accent)]"
+                  className="w-full rounded-[4px] border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-[15px] text-[var(--ink)] placeholder-[var(--ink-secondary)]/65 outline-none transition-colors duration-150 focus:border-[var(--accent)] disabled:opacity-60"
                 />
               </div>
             </div>
@@ -232,34 +277,33 @@ export default function ContactSection() {
                 rows={5}
                 value={formState.message}
                 onChange={handleChange}
+                disabled={isSending}
                 placeholder="Share project details, role information, or questions..."
-                className="w-full resize-y rounded-[4px] border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-[15px] text-[var(--ink)] placeholder-[var(--ink-secondary)]/65 outline-none transition-colors duration-150 focus:border-[var(--accent)]"
+                className="w-full resize-y rounded-[4px] border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-[15px] text-[var(--ink)] placeholder-[var(--ink-secondary)]/65 outline-none transition-colors duration-150 focus:border-[var(--accent)] disabled:opacity-60"
               />
             </div>
 
             {error && (
-              <p
-                role="alert"
-                className="mt-4 rounded-[4px] border border-[var(--accent)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--accent)]"
-              >
-                {error}
-              </p>
-            )}
-
-            {submitted && (
               <div
-                role="status"
-                className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-[4px] border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-sm text-[var(--ink)]"
+                role="alert"
+                className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-[4px] border border-[var(--accent)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--accent)]"
               >
-                <span>
-                  Message prepared for <strong>{PROFILE.name}</strong>.
-                </span>
+                <span>{error}</span>
                 <a
                   href={mailtoHref}
                   className="font-mono-label font-medium text-[var(--accent)] underline underline-offset-4 transition-colors duration-150 hover:text-[var(--accent-hover)]"
                 >
                   Open Mail App
                 </a>
+              </div>
+            )}
+
+            {submitted && (
+              <div
+                role="status"
+                className="mt-4 rounded-[4px] border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-sm text-[var(--ink)]"
+              >
+                Message sent to <strong>{PROFILE.email}</strong>. Thank you for reaching out.
               </div>
             )}
 
@@ -270,9 +314,10 @@ export default function ContactSection() {
 
               <button
                 type="submit"
-                className="cursor-pointer rounded-[5px] bg-[var(--accent)] px-6 py-3 text-[15px] font-medium text-[#FBF9F4] transition-colors duration-150 hover:bg-[var(--accent-hover)]"
+                disabled={isSending}
+                className="cursor-pointer rounded-[5px] bg-[var(--accent)] px-6 py-3 text-[15px] font-medium text-[#FBF9F4] transition-colors duration-150 hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-65"
               >
-                Send Message
+                {isSending ? 'Sending...' : 'Send Message'}
               </button>
             </div>
           </form>
