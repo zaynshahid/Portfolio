@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#F4F1EA" />
+  <rect x="32" y="32" width="736" height="436" rx="4" fill="#FBF9F4" stroke="#DDD7CA" stroke-width="1.5" />
+  <line x1="32" y1="84" x2="768" y2="84" stroke="#DDD7CA" stroke-width="1.5" />
+  <text x="56" y="64" fill="#5C5850" font-family="monospace" font-size="14" letter-spacing="1.5">SYSTEM DIAGRAM // MERN REQUEST &amp; AGGREGATION FLOW</text>
+
+  <!-- Client Box -->
+  <rect x="64" y="132" width="188" height="128" rx="4" fill="#F4F1EA" stroke="#1A1A1A" stroke-width="1.5" />
+  <text x="84" y="164" fill="#B5472A" font-family="monospace" font-size="12" font-weight="600">01 CLIENT</text>
+  <text x="84" y="192" fill="#1A1A1A" font-family="sans-serif" font-size="18" font-weight="600">React + Vite</text>
+  <text x="84" y="218" fill="#5C5850" font-family="monospace" font-size="12">Code splitting</text>
+  <text x="84" y="238" fill="#5C5850" font-family="monospace" font-size="12">Lazy route chunks</text>
+
+  <!-- Arrow 1 -->
+  <line x1="252" y1="196" x2="302" y2="196" stroke="#B5472A" stroke-width="1.5" />
+  <polygon points="302,191 312,196 302,201" fill="#B5472A" />
+
+  <!-- API Box -->
+  <rect x="312" y="132" width="188" height="128" rx="4" fill="#F4F1EA" stroke="#1A1A1A" stroke-width="1.5" />
+  <text x="332" y="164" fill="#B5472A" font-family="monospace" font-size="12" font-weight="600">02 API LAYER</text>
+  <text x="332" y="192" fill="#1A1A1A" font-family="sans-serif" font-size="18" font-weight="600">Node + Express</text>
+  <text x="332" y="218" fill="#5C5850" font-family="monospace" font-size="12">REST validation</text>
+  <text x="332" y="238" fill="#5C5850" font-family="monospace" font-size="12">Async error handling</text>
+
+  <!-- Arrow 2 -->
+  <line x1="500" y1="196" x2="550" y2="196" stroke="#B5472A" stroke-width="1.5" />
+  <polygon points="550,191 560,196 550,201" fill="#B5472A" />
+
+  <!-- DB Box -->
+  <rect x="560" y="132" width="176" height="128" rx="4" fill="#F4F1EA" stroke="#1A1A1A" stroke-width="1.5" />
+  <text x="580" y="164" fill="#B5472A" font-family="monospace" font-size="12" font-weight="600">03 DATA</text>
+  <text x="580" y="192" fill="#1A1A1A" font-family="sans-serif" font-size="18" font-weight="600">MongoDB</text>
+  <text x="580" y="218" fill="#5C5850" font-family="monospace" font-size="12">Compound indexes</text>
+  <text x="580" y="238" fill="#5C5850" font-family="monospace" font-size="12">Aggregations</text>
+
+  <!-- Bottom Performance Bar -->
+  <rect x="64" y="308" width="672" height="116" rx="4" fill="#F4F1EA" stroke="#DDD7CA" stroke-width="1.5" />
+  <text x="88" y="342" fill="#1A1A1A" font-family="monospace" font-size="13" font-weight="600">VERIFIED PATTERNS</text>
+  <text x="88" y="372" fill="#5C5850" font-family="monospace" font-size="13">- Route-based React.lazy() bundles to reduce initial JavaScript payload</text>
+  <text x="88" y="398" fill="#5C5850" font-family="monospace" font-size="13">- Indexed MongoDB queries and aggregation pipelines for concurrent requests</text>
+</svg>
