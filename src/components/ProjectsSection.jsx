@@ -96,9 +96,9 @@ export default function ProjectsSection() {
               </div>
             </div>
 
-            {/* Live / Code Text Links */}
-            <div className="flex items-center gap-6 border-t border-[var(--border)] px-6 py-4">
-              {project.liveUrl && (
+            {/* Live Text Link */}
+            {project.liveUrl && (
+              <div className="flex items-center gap-6 border-t border-[var(--border)] px-6 py-4">
                 <a
                   href={project.liveUrl}
                   target="_blank"
@@ -108,18 +108,8 @@ export default function ProjectsSection() {
                   <span>Live</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
-              )}
-
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`${project.title} source code`}
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--ink-secondary)] underline decoration-[var(--border)] underline-offset-4 transition-colors duration-150 hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
-              >
-                <span>Code</span>
-              </a>
-            </div>
+              </div>
+            )}
           </article>
         ))}
       </div>
