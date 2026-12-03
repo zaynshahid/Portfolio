@@ -1,5 +1,4 @@
-import { Mail } from 'lucide-react';
-import { GitHubIcon, LinkedInIcon } from './BrandIcons';
+import { LinkedInIcon } from './BrandIcons';
 import { NAV_ITEMS, PROFILE } from '../data/portfolioData';
 
 const CURRENT_YEAR = new Date().getFullYear();
@@ -31,15 +30,6 @@ export default function Footer() {
 
         <div className="flex items-center gap-4">
           <a
-            href={PROFILE.socials.github}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="GitHub profile"
-            className="text-[var(--ink-secondary)] transition-colors duration-150 hover:text-[var(--accent)]"
-          >
-            <GitHubIcon className="h-4 w-4" />
-          </a>
-          <a
             href={PROFILE.socials.linkedin}
             target="_blank"
             rel="noreferrer"
@@ -47,13 +37,6 @@ export default function Footer() {
             className="text-[var(--ink-secondary)] transition-colors duration-150 hover:text-[var(--accent)]"
           >
             <LinkedInIcon className="h-4 w-4" />
-          </a>
-          <a
-            href={`mailto:${PROFILE.email}`}
-            aria-label="Send email"
-            className="text-[var(--ink-secondary)] transition-colors duration-150 hover:text-[var(--accent)]"
-          >
-            <Mail className="h-4 w-4" />
           </a>
         </div>
       </div>

@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { GitHubIcon } from './BrandIcons';
 import { PROJECT_FILTERS, PROJECTS } from '../data/portfolioData';
 import { SectionHeading } from './SectionHeading';
 
@@ -118,7 +117,6 @@ export default function ProjectsSection() {
                 aria-label={`${project.title} source code`}
                 className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--ink-secondary)] underline decoration-[var(--border)] underline-offset-4 transition-colors duration-150 hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
               >
-                <GitHubIcon className="h-4 w-4" />
                 <span>Code</span>
               </a>
             </div>

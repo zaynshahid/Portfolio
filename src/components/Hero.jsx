@@ -1,5 +1,5 @@
 import { ArrowRight } from 'lucide-react';
-import { GitHubIcon, LinkedInIcon } from './BrandIcons';
+import { LinkedInIcon } from './BrandIcons';
 import { PROFILE } from '../data/portfolioData';
 
 export default function Hero() {
@@ -49,7 +49,6 @@ export default function Hero() {
               aria-label="GitHub profile"
               className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--ink-secondary)] underline decoration-[var(--border)] underline-offset-4 transition-colors duration-150 hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
             >
-              <GitHubIcon className="h-4 w-4" />
               <span>GitHub</span>
             </a>
 
