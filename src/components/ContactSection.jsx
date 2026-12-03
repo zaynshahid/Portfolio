@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Check, Copy, Globe, Mail, MapPin, Phone } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
+import Reveal from './Reveal';
 import { SectionHeading } from './SectionHeading';
 
 export default function ContactSection() {
@@ -31,7 +32,7 @@ export default function ContactSection() {
         subtitle="Available for full-stack developer roles and web engineering projects in Lahore or remote."
       />
 
-      <div className="rounded-[6px] border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8">
+      <Reveal delay={100} className="rounded-[6px] border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8">
         <h3 className="text-2xl font-semibold text-[var(--ink)]">
           Direct Contact
         </h3>
@@ -41,7 +42,7 @@ export default function ContactSection() {
 
         <div className="mt-6 grid gap-6 border-t border-[var(--border)] pt-6 sm:grid-cols-2">
           {/* Email with Copy-to-Clipboard */}
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+          <Reveal delay={150} className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <div className="flex min-w-0 items-start gap-3">
               <Mail
                 className="mt-1 h-4 w-4 shrink-0 text-[var(--accent)]"
@@ -78,10 +79,10 @@ export default function ContactSection() {
                 </>
               )}
             </button>
-          </div>
+          </Reveal>
 
           {/* Phone */}
-          <div className="flex items-start gap-3">
+          <Reveal delay={240} className="flex items-start gap-3">
             <Phone
               className="mt-1 h-4 w-4 shrink-0 text-[var(--accent)]"
               aria-hidden="true"
@@ -97,10 +98,10 @@ export default function ContactSection() {
                 {PROFILE.phone}
               </a>
             </div>
-          </div>
+          </Reveal>
 
           {/* Location */}
-          <div className="flex items-start gap-3">
+          <Reveal delay={330} className="flex items-start gap-3">
             <MapPin
               className="mt-1 h-4 w-4 shrink-0 text-[var(--accent)]"
               aria-hidden="true"
@@ -113,10 +114,10 @@ export default function ContactSection() {
                 {PROFILE.location}
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* Languages */}
-          <div className="flex items-start gap-3">
+          <Reveal delay={420} className="flex items-start gap-3">
             <Globe
               className="mt-1 h-4 w-4 shrink-0 text-[var(--accent)]"
               aria-hidden="true"
@@ -129,9 +130,9 @@ export default function ContactSection() {
                 {PROFILE.languages.join(', ')}
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

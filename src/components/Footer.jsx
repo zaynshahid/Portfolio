@@ -1,9 +1,15 @@
 import { LinkedInIcon } from './BrandIcons';
 import { NAV_ITEMS, PROFILE } from '../data/portfolioData';
+import { scrollToSection } from '../hooks/usePortfolioHooks';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
 export default function Footer() {
+  const handleNavClick = (e, id) => {
+    e.preventDefault();
+    scrollToSection(id);
+  };
+
   return (
     <footer className="border-t border-[var(--border)] bg-[var(--bg)] py-10">
       <div className="mx-auto flex max-w-[1100px] flex-col items-start justify-between gap-6 px-6 sm:px-8 md:flex-row md:items-center">
@@ -21,6 +27,7 @@ export default function Footer() {
             <a
               key={item.id}
               href={`#${item.id}`}
+              onClick={(e) => handleNavClick(e, item.id)}
               className="text-sm text-[var(--ink-secondary)] transition-colors duration-150 hover:text-[var(--accent)]"
             >
               {item.label}

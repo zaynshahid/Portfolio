@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Database, Layout, Server, Wrench } from 'lucide-react';
 import { SKILL_CATEGORIES } from '../data/portfolioData';
+import Reveal from './Reveal';
 import { SectionHeading } from './SectionHeading';
 
 const ICON_MAP = {
@@ -26,7 +27,8 @@ export default function SkillsSection() {
         subtitle="Technologies I use across front-end interfaces, Node.js APIs, SQL/NoSQL databases, and build optimization."
       />
 
-      <div
+      <Reveal
+        delay={120}
         role="tablist"
         aria-label="Filter skill categories"
         className="mb-8 flex flex-wrap gap-2"
@@ -60,19 +62,20 @@ export default function SkillsSection() {
               {cat.title}
             </button>
           ))}
-        </div>
+      </Reveal>
 
       <div
         className={`grid gap-6 ${
           visibleCategories.length === 1 ? 'max-w-2xl grid-cols-1' : 'md:grid-cols-2'
         }`}
       >
-        {visibleCategories.map((category) => {
+        {visibleCategories.map((category, index) => {
           const IconComponent = ICON_MAP[category.iconName] || Layout;
 
           return (
-            <div
+            <Reveal
               key={category.id}
+              delay={100 + index * 100}
               className="rounded-[6px] border border-[var(--border)] bg-[var(--surface)] p-6"
             >
               <div className="flex items-center gap-3">
@@ -104,7 +107,7 @@ export default function SkillsSection() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </Reveal>
           );
         })}
       </div>

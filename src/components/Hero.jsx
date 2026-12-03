@@ -1,45 +1,55 @@
 import { ArrowRight } from 'lucide-react';
 import { LinkedInIcon } from './BrandIcons';
 import { PROFILE } from '../data/portfolioData';
+import { scrollToSection } from '../hooks/usePortfolioHooks';
+import BlobButton from './BlobButton';
+import Reveal from './Reveal';
 
 export default function Hero() {
-  const scrollToSection = (id) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
   return (
     <section id="hero" className="py-16 sm:py-24">
       <div className="max-w-3xl text-left">
-        <h1 className="text-4xl font-semibold leading-[1.08] text-[var(--ink)] sm:text-5xl lg:text-[56px]">
+        <Reveal
+          as="h1"
+          delay={0}
+          className="text-4xl font-semibold leading-[1.08] text-[var(--ink)] sm:text-5xl lg:text-[56px]"
+        >
           {PROFILE.headline}
-        </h1>
+        </Reveal>
 
-        <p className="mt-4 text-lg font-medium text-[var(--accent)] sm:text-xl">
+        <Reveal
+          as="p"
+          delay={100}
+          className="mt-4 text-lg font-medium text-[var(--accent)] sm:text-xl"
+        >
           {PROFILE.subheadline}
-        </p>
+        </Reveal>
 
-        <p className="mt-4 max-w-2xl text-[16px] leading-[1.6] text-[var(--ink-secondary)] sm:text-[17px]">
+        <Reveal
+          as="p"
+          delay={200}
+          className="mt-4 max-w-2xl text-[16px] leading-[1.6] text-[var(--ink-secondary)] sm:text-[17px]"
+        >
           {PROFILE.intro}
-        </p>
+        </Reveal>
 
-        <div className="mt-8 flex flex-wrap items-center gap-4">
-          <button
-            type="button"
+        <Reveal delay={300} className="mt-8 flex flex-wrap items-center gap-4">
+          <BlobButton
             onClick={() => scrollToSection('projects')}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-[5px] bg-[var(--accent)] px-6 py-3 text-[15px] font-medium text-[#FBF9F4] transition-colors duration-150 hover:bg-[var(--accent-hover)]"
+            variant="primary"
+            size="md"
           >
             <span>View Projects</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </button>
+          </BlobButton>
 
-          <button
-            type="button"
+          <BlobButton
             onClick={() => scrollToSection('contact')}
-            className="inline-flex cursor-pointer items-center rounded-[5px] border border-[var(--border)] bg-[var(--surface)] px-6 py-3 text-[15px] font-medium text-[var(--ink)] transition-colors duration-150 hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            variant="secondary"
+            size="md"
           >
             Get in Touch
-          </button>
+          </BlobButton>
 
           <div className="flex items-center gap-4 pl-2">
             <a
@@ -63,7 +73,7 @@ export default function Hero() {
               <span>LinkedIn</span>
             </a>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

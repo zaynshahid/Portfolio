@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Briefcase, GraduationCap, Languages, MapPin } from 'lucide-react';
 import { PROFILE, TIMELINE_ITEMS } from '../data/portfolioData';
+import Reveal from './Reveal';
 import { SectionHeading } from './SectionHeading';
 
 const TIMELINE_TABS = ['All', 'Experience', 'Education'];
@@ -23,7 +24,7 @@ export default function AboutSection() {
 
       <div className="grid gap-12 lg:grid-cols-12">
         {/* Left: Portrait & Plain Narrative */}
-        <div className="min-w-0 lg:col-span-5">
+        <Reveal delay={100} className="min-w-0 lg:col-span-5">
           <div className="rounded-[6px] border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8">
             <div className="flex items-center gap-4">
               <img
@@ -69,11 +70,11 @@ export default function AboutSection() {
               </div>
             </div>
           </div>
-        </div>
+        </Reveal>
 
         {/* Right: Tabbed Vertical Timeline */}
         <div className="min-w-0 lg:col-span-7">
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+          <Reveal delay={180} className="mb-6 flex flex-wrap items-center justify-between gap-4">
             <h3 className="text-xl font-semibold text-[var(--ink)]">
               Experience &amp; Education
             </h3>
@@ -103,14 +104,16 @@ export default function AboutSection() {
                 );
               })}
             </div>
-          </div>
+          </Reveal>
 
           <div className="relative space-y-6 border-l border-[var(--border)] pl-6 sm:pl-8">
-            {filteredTimeline.map((item) => {
+            {filteredTimeline.map((item, index) => {
               const isExperience = item.type === 'Experience';
               return (
-                <article
+                <Reveal
+                  as="article"
                   key={item.id}
+                  delay={100 + index * 100}
                   className="relative rounded-[6px] border border-[var(--border)] bg-[var(--surface)] p-6"
                 >
                   {/* Timeline Node Marker */}
@@ -158,7 +161,7 @@ export default function AboutSection() {
                       </li>
                     ))}
                   </ul>
-                </article>
+                </Reveal>
               );
             })}
           </div>

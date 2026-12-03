@@ -68,8 +68,224 @@
   animation: page-fade-in 260ms ease-out both;
 }
 
+/* Smooth Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 34px, 0);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+
+/* Gooey Blob Hover Button */
+.blob-btn {
+  --blob-accent: var(--accent);
+  --blob-surface: var(--surface);
+  --blob-text: var(--accent);
+  --blob-text-hover: #FBF9F4;
+  --blob-border: var(--accent);
+
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--blob-text);
+  background-color: transparent;
+  outline: none;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: color 0.5s;
+}
+
+.blob-btn--md {
+  padding: 0.8rem 1.75rem;
+  font-size: 0.9375rem;
+}
+
+.blob-btn--sm {
+  padding: 0.45rem 0.85rem;
+  font-size: 0.8125rem;
+}
+
+@media (min-width: 640px) {
+  .blob-btn--sm {
+    padding: 0.52rem 1.1rem;
+    font-size: 0.875rem;
+  }
+}
+
+.blob-btn--secondary {
+  --blob-text: var(--ink);
+  --blob-border: var(--border);
+}
+
+.blob-btn::before {
+  content: "";
+  z-index: 1;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--blob-border);
+  border-radius: 30px;
+  box-sizing: border-box;
+  pointer-events: none;
+  transition: border-color 0.4s;
+}
+
+.blob-btn::after {
+  content: "";
+  z-index: -2;
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 100%;
+  height: 100%;
+  border-radius: 30px;
+  pointer-events: none;
+  transition: all 0.3s 0.2s;
+}
+
+.blob-btn:hover,
+.blob-btn:focus-visible {
+  color: var(--blob-text-hover);
+}
+
+.blob-btn--secondary:hover::before,
+.blob-btn--secondary:focus-visible::before {
+  border-color: var(--blob-accent);
+}
+
+.blob-btn:focus-visible {
+  outline: 2px solid var(--blob-accent);
+  outline-offset: 3px;
+}
+
+.blob-btn:hover::after,
+.blob-btn:focus-visible::after {
+  transition: all 0.3s;
+  left: 0;
+  top: 0;
+}
+
+.blob-btn__content {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.blob-btn__inner {
+  z-index: -1;
+  overflow: hidden;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 30px;
+  background: var(--blob-surface);
+  pointer-events: none;
+}
+
+.blob-btn__blobs {
+  position: relative;
+  display: block;
+  height: 100%;
+  filter: url('#goo');
+}
+
+.blob-btn__blob {
+  position: absolute;
+  top: 0;
+  width: 28%;
+  height: 100%;
+  background: var(--blob-accent);
+  border-radius: 100%;
+  transform: translate3d(0, 150%, 0) scale(1.7);
+  transition: transform 0.45s;
+}
+
+@supports (filter: url('#goo')) {
+  .blob-btn__blob {
+    transform: translate3d(0, 150%, 0) scale(1.45);
+  }
+}
+
+.blob-btn__blob:nth-child(1) {
+  left: -4%;
+  transition-delay: 0s;
+}
+
+.blob-btn__blob:nth-child(2) {
+  left: 26%;
+  transition-delay: 0.08s;
+}
+
+.blob-btn__blob:nth-child(3) {
+  left: 56%;
+  transition-delay: 0.16s;
+}
+
+.blob-btn__blob:nth-child(4) {
+  left: 84%;
+  transition-delay: 0.24s;
+}
+
+.blob-btn:hover .blob-btn__blob,
+.blob-btn:focus-visible .blob-btn__blob {
+  transform: translateZ(0) scale(1.7);
+}
+
+@supports (filter: url('#goo')) {
+  .blob-btn:hover .blob-btn__blob,
+  .blob-btn:focus-visible .blob-btn__blob {
+    transform: translateZ(0) scale(1.45);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .fade-in-load {
     animation: none;
+  }
+
+  .reveal,
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+
+  .blob-btn,
+  .blob-btn::before,
+  .blob-btn::after,
+  .blob-btn__blob {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
   }
 }

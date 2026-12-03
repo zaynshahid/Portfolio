@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { PROJECT_FILTERS, PROJECTS } from '../data/portfolioData';
+import Reveal from './Reveal';
 import { SectionHeading } from './SectionHeading';
 
 export default function ProjectsSection() {
@@ -20,7 +21,8 @@ export default function ProjectsSection() {
           subtitle="Full-stack web applications and MERN architecture patterns built with React, Node.js, Express, MongoDB, and MySQL."
         />
 
-        <div
+        <Reveal
+          delay={120}
           role="tablist"
           aria-label="Filter projects by category"
           className="mb-10 inline-flex flex-wrap gap-2"
@@ -44,13 +46,15 @@ export default function ProjectsSection() {
               </button>
             );
           })}
-        </div>
+        </Reveal>
       </div>
 
       <div className="grid gap-8 md:grid-cols-2">
-        {filteredProjects.map((project) => (
-          <article
+        {filteredProjects.map((project, index) => (
+          <Reveal
+            as="article"
             key={project.id}
+            delay={100 + index * 100}
             className="flex flex-col justify-between overflow-hidden rounded-[6px] border border-[var(--border)] bg-[var(--surface)]"
           >
             <div>
@@ -110,7 +114,7 @@ export default function ProjectsSection() {
                 </a>
               </div>
             )}
-          </article>
+          </Reveal>
         ))}
       </div>
     </section>

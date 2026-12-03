@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Download, Menu, X } from 'lucide-react';
 import { NAV_ITEMS, PROFILE } from '../data/portfolioData';
+import { scrollToSection } from '../hooks/usePortfolioHooks';
+import BlobButton from './BlobButton';
 
 export default function Navbar({ activeSection }) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -8,19 +10,16 @@ export default function Navbar({ activeSection }) {
   const handleNavClick = (e, id) => {
     e.preventDefault();
     setMobileOpen(false);
-    const target = document.getElementById(id);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    scrollToSection(id);
   };
 
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--bg)]">
-      <div className="mx-auto flex max-w-[1100px] items-center justify-between px-6 py-4 sm:px-8">
+      <div className="mx-auto flex max-w-[1100px] items-center justify-between gap-2 px-4 py-4 sm:gap-4 sm:px-8">
         <a
           href="#hero"
           onClick={(e) => handleNavClick(e, 'hero')}
-          className="font-serif-display text-xl font-semibold text-[var(--ink)] transition-colors duration-150 hover:text-[var(--accent)]"
+          className="font-serif-display whitespace-nowrap text-lg font-semibold text-[var(--ink)] transition-colors duration-150 hover:text-[var(--accent)] sm:text-xl"
         >
           {PROFILE.name}
         </a>
@@ -47,15 +46,17 @@ export default function Navbar({ activeSection }) {
         </nav>
 
         {/* Actions */}
-        <div className="flex items-center gap-3">
-          <a
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <BlobButton
+            as="a"
             href={PROFILE.cvUrl}
             download="Zain_Shahid_CV.pdf"
-            className="inline-flex items-center gap-2 rounded-[5px] bg-[var(--accent)] px-4 py-2 text-sm font-medium text-[#FBF9F4] transition-colors duration-150 hover:bg-[var(--accent-hover)]"
+            size="sm"
+            variant="primary"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
             <span>Download CV</span>
-          </a>
+          </BlobButton>
 
           <button
             type="button"
