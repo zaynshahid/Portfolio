@@ -53,16 +53,6 @@ export default function Hero() {
 
           <div className="flex items-center gap-4 pl-2">
             <a
-              href={PROFILE.socials.github}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="GitHub profile"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--ink-secondary)] underline decoration-[var(--border)] underline-offset-4 transition-colors duration-150 hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
-            >
-              <span>GitHub</span>
-            </a>
-
-            <a
               href={PROFILE.socials.linkedin}
               target="_blank"
               rel="noreferrer"
